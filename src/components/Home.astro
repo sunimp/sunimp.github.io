@@ -10,6 +10,9 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getProjects } from '../data/projects';
 
+// GitHub 用户 sunimp 的数字 id（gh api users/sunimp --jq .id）
+const AVATAR_URL = 'https://avatars.githubusercontent.com/u/16975429?s=460';
+
 interface Props {
   lang: 'zh' | 'en';
 }
@@ -26,7 +29,7 @@ const t = zh
 <Base lang={lang}>
   <div class="wrap">
     <section class="hero">
-      <img src="/avatar.jpg" alt="Sun" width="112" height="112" />
+      <img src={AVATAR_URL} alt="Sun" width="112" height="112" loading="eager" />
       <h1>Sun</h1>
       <p class="bio">O ever youthful, O ever weeping.</p>
       <p class="meta">{t.meta}</p>
